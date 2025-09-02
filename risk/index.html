@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Simulateur de combat Risk</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; background: #f5f5f5; }
+    h1 { color: #d32f2f; }
+    .box { background: white; padding: 20px; margin: 20px auto; width: 350px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.2); }
+    input { width: 50px; text-align: center; }
+    button { margin: 10px; padding: 10px 20px; background: #d32f2f; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    #log { text-align: left; margin-top: 20px; padding: 10px; background: #fff; border-radius: 5px; max-height: 300px; overflow-y: auto; }
+    .army { display: flex; justify-content: center; margin: 5px 0; flex-wrap: wrap; }
+    .soldier { width: 20px; height: 20px; margin: 2px; border-radius: 3px; }
+    .att { background: #e53935; }
+    .def { background: #1e88e5; }
+    #dice-container { margin: 20px; }
+    .dice { font-size: 2rem; display: inline-block; margin: 5px; width: 40px; }
+  </style>
+</head>
+<body>
+  <h1>Simulateur d'attaque Risk</h1>
+  <div class="box">
+    <p>Armées attaquantes : <input type="number" id="attaquant" value="5" min="1"></p>
+    <p>Armées défensives : <input type="number" id="defenseur" value="3" min="1"></p>
+    <button onclick="attaquer()">Attaquer</button>
+    <button onclick="resetPartie()">Réinitialiser</button>
+    <div class="army" id="army-att"></div>
+    <div class="army" id="army-def"></div>
+    <div id="dice-container"></div>
+    <div id="resultat"></div>
+  </div>
+  <div id="log"></div>
+
+  <script>
+    function afficherTroupes(att, def) {
+      let attDiv = document.getElementById('army-att');
+      let defDiv = document.getElementById('army-def');
+      attDiv.innerHTML = ''; defDiv.innerHTML = '';
+      for (let i = 0; i < att; i++) attDiv.innerHTML += '<div class="soldier att"></div>';
+      for (let i = 0; i < def; i++) defDiv.innerHTML += '<div class="soldier def"></div>';
+    }
+
+    function lancerDes(nb) {
+      return Array.from({ length: nb }, () => Math.floor(Math.random() * 6) + 1).sort((a,b) => b - a);
+    }
+
+    function animationDes(nbAtt, nbDef, callback) {
+      let diceDiv = document.getElementById('dice-container');
+      let t = 0;
+      let interval = setInterval(() => {
+        diceDiv.innerHTML = '';
+        for (let i=0; i<nbAtt; i++) diceDiv.innerHTML += `<span class="dice">🎲${Math.floor(Math.random()*6)+1}</span>`;
+        diceDiv.innerHTML += '<br>';
+        for (let i=0; i<nbDef; i++) diceDiv.innerHTML += `<span class="dice">🎲${Math.floor(Math.random()*6)+1}</span>`;
+        t++;
+        if (t>10) { clearInterval(interval); callback(); }
+      }, 100);
+    }
+window.onload = () => {
+  afficherTroupes(
+    parseInt(document.getElementById('attaquant').value),
+    parseInt(document.getElementById('defenseur').value)
+  );
+
+  // Mise à jour automatique quand l'utilisateur change les valeurs
+  document.getElementById('attaquant').addEventListener('input', () => {
+    afficherTroupes(
+      parseInt(document.getElementById('attaquant').value) || 0,
+      parseInt(document.getElementById('defenseur').value) || 0
+    );
+  });
+
+  document.getElementById('defenseur').addEventListener('input', () => {
+    afficherTroupes(
+      parseInt(document.getElementById('attaquant').value) || 0,
+      parseInt(document.getElementById('defenseur').value) || 0
+    );
+  });
+};
+    function attaquer() {
+      let att = parseInt(document.getElementById('attaquant').value);
+      let def = parseInt(document.getElementById('defenseur').value);
+      if (att <= 0 || def <= 0) return;
+
+      let nbAttDes = Math.min(3, att);
+      let nbDefDes = Math.min(2, def);
+
+      animationDes(nbAttDes, nbDefDes, () => {
+        let desAtt = lancerDes(nbAttDes);
+        let desDef = lancerDes(nbDefDes);
+        afficherResultatDes(desAtt, desDef);
+
+        let pertesAtt = 0, pertesDef = 0;
+        for (let i = 0; i < Math.min(desAtt.length, desDef.length); i++) {
+          if (desAtt[i] > desDef[i]) pertesDef++;
+          else pertesAtt++;
+        }
+
+        att -= pertesAtt;
+        def -= pertesDef;
+
+        document.getElementById('attaquant').value = att;
+        document.getElementById('defenseur').value = def;
+        afficherTroupes(att, def);
+
+        let log = document.getElementById('log');
+        log.innerHTML += `<p>Attaquant: ${desAtt.join(', ')} | Défenseur: ${desDef.join(', ')}<br>
+                          Pertes - Attaquant: ${pertesAtt}, Défenseur: ${pertesDef}</p>`;
+
+        if (att <= 0) {
+          document.getElementById('resultat').innerHTML = `<strong>L'attaquant n'a plus assez d'armées pour continuer.</strong>`;
+        } else if (def <= 0) {
+          document.getElementById('resultat').innerHTML = `<strong>Le défenseur a perdu ! Armées restantes attaquant: ${att}</strong>`;
+        }
+      });
+    }
+
+    function afficherResultatDes(att, def) {
+      let diceDiv = document.getElementById('dice-container');
+      diceDiv.innerHTML = '';
+      att.forEach(d => diceDiv.innerHTML += `<span class="dice">🎲${d}</span>`);
+      diceDiv.innerHTML += '<br>';
+      def.forEach(d => diceDiv.innerHTML += `<span class="dice">🎲${d}</span>`);
+    }
+
+    function resetPartie() {
+      document.getElementById('attaquant').value = 5;
+      document.getElementById('defenseur').value = 3;
+      document.getElementById('resultat').innerHTML = '';
+      document.getElementById('log').innerHTML = '';
+      document.getElementById('dice-container').innerHTML = '';
+      afficherTroupes(5, 3);
+    }
+
+    window.onload = () => afficherTroupes(5, 3);
+  </script>
+</body>
+</html>
