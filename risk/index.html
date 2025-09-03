@@ -12,7 +12,7 @@
     button { margin: 10px; padding: 10px 20px; background: #d32f2f; color: white; border: none; border-radius: 5px; cursor: pointer; }
     #log { text-align: left; margin-top: 20px; padding: 10px; background: #fff; border-radius: 5px; max-height: 300px; overflow-y: auto; }
     .army { display: flex; justify-content: center; margin: 5px 0; flex-wrap: wrap; }
-    .soldier { width: 20px; height: 20px; margin: 2px; border-radius: 3px; }
+    .soldier { width: 20px; height: 20px; margin: 2px; border-radius: 3px; transition: opacity 0.5s ease-in-out;}
     .att { background: #e53935; }
     .def { background: #1e88e5; }
     #dice-container { margin: 20px; }
@@ -35,12 +35,35 @@
 
   <script>
     function afficherTroupes(att, def) {
-      let attDiv = document.getElementById('army-att');
-      let defDiv = document.getElementById('army-def');
-      attDiv.innerHTML = ''; defDiv.innerHTML = '';
-      for (let i = 0; i < att; i++) attDiv.innerHTML += '<div class="soldier att"></div>';
-      for (let i = 0; i < def; i++) defDiv.innerHTML += '<div class="soldier def"></div>';
+  let attDiv = document.getElementById('army-att');
+  let defDiv = document.getElementById('army-def');
+
+  // Mise à jour des troupes attaquantes
+  let soldatsAtt = attDiv.children;
+  for (let i = 0; i < soldatsAtt.length; i++) {
+    if (i >= att) {
+      soldatsAtt[i].style.opacity = '0'; // Anime la disparition
     }
+  }
+  // Attend la fin de l'animation avant de retirer les éléments du DOM
+  setTimeout(() => {
+    attDiv.innerHTML = '';
+    for (let i = 0; i < att; i++) attDiv.innerHTML += '<div class="soldier att"></div>';
+  }, 500); // La même durée que la transition CSS
+
+  // Mise à jour des troupes défensives (même logique)
+  let soldatsDef = defDiv.children;
+  for (let i = 0; i < soldatsDef.length; i++) {
+    if (i >= def) {
+      soldatsDef[i].style.opacity = '0';
+    }
+  }
+  setTimeout(() => {
+    defDiv.innerHTML = '';
+    for (let i = 0; i < def; i++) defDiv.innerHTML += '<div class="soldier def"></div>';
+  }, 500);
+}
+
 
     function lancerDes(nb) {
       return Array.from({ length: nb }, () => Math.floor(Math.random() * 6) + 1).sort((a,b) => b - a);
