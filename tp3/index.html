@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Catalogues de TPs — Résumés</title>
+  <style>
+    /* Light, mobile-first CSS */
+    :root{
+      --bg:#fbfbfd; --card:#ffffff; --muted:#65748b; --accent:#0b66ff; --radius:12px;
+      --gap:12px; --pad:16px; --maxw:900px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:linear-gradient(180deg,var(--bg),#f6f8fb); color:#0b2135; -webkit-font-smoothing:antialiased;
+      padding:20px; display:flex; justify-content:center; align-items:flex-start;
+    }
+    .wrap{width:100%; max-width:var(--maxw)}
+    header{display:flex; align-items:center; gap:12px; margin-bottom:12px}
+    header h1{font-size:1.15rem; margin:0}
+    header p{margin:0; color:var(--muted); font-size:0.9rem}
+
+    .controls{display:flex; gap:8px; margin-bottom:10px}
+    .search{flex:1}
+    input[type=search]{width:100%; padding:10px 12px; border-radius:10px; border:1px solid #e6edf6}
+
+    .list{display:flex; flex-direction:column; gap:var(--gap)}
+    article.card{background:var(--card); border-radius:var(--radius); box-shadow:0 6px 18px rgba(11,34,53,0.06); padding:var(--pad);}
+    article.card h2{margin:0 0 6px 0; font-size:1rem}
+    article.card .meta{color:var(--muted); font-size:0.86rem; margin-bottom:8px}
+    article.card p.lead{margin:0 0 10px 0; color:#16324a; font-size:0.95rem}
+    article.card ul{margin:0 0 8px 18px; padding:0; color:#123}
+    article.card li{margin-bottom:6px}
+    details{margin-top:6px}
+    summary{cursor:pointer; font-weight:600}
+
+    .badge{display:inline-block; font-size:0.75rem; padding:6px 8px; border-radius:999px; background:#f1f6ff; color:var(--accent)}
+
+    footer{margin-top:18px; color:var(--muted); font-size:0.86rem}
+
+    /* responsive tweaks */
+    @media (min-width:720px){ header h1{font-size:1.35rem} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Catalogue des TPs — Résumés</h1>
+        <p>Version convertie depuis le Markdown. Affichage optimisé pour mobile.</p>
+      </div>
+      <span class="badge">{+100 fiches}</span>
+    </header>
+
+    <div class="controls">
+      <input class="search" id="search" type="search" placeholder="Rechercher un thème, ex: laser, microscopie...">
+    </div>
+
+    <main class="list" id="list">
+
+      <!-- Each lab is an article/card -->
+
+      <article class="card" data-keywords="optique, trap, tweezers, brownien">
+        <h2>Confinement optique</h2>
+        <div class="meta">Thème : Confinement optique — Mouvement brownien</div>
+        <p class="lead">Construire et utiliser des pinces optiques pour piéger et analyser le mouvement de microparticules.</p>
+        <ul>
+          <li><strong>Objectif :</strong> piéger des particules (5 nm – 10 μm) et analyser leur mouvement.</li>
+          <li><strong>Méthode :</strong> laser focalisé, microscope, enregistrement vidéo et suivi logiciel.</li>
+          <li><strong>Analyse :</strong> coefficient de diffusion, rigidité du piège (Langevin, Boltzmann).</li>
+          <li><strong>Sécurité :</strong> lunettes laser obligatoires (sauf < 1 mW).</li>
+        </ul>
+        <details><summary>Détails / démarche</summary>
+          <p>Construction du montage, enregistrement vidéo du mouvement, extraction des positions, calculs statistiques et mesure des forces (jusqu'à ≈100 pN).</p>
+        </details>
+      </article>
+
+      <article class="card" data-keywords="quantique, conductance, nanocristaux">
+        <h2>Effets quantiques</h2>
+        <div class="meta">Thème : Effets quantiques en matière condensée</div>
+        <p class="lead">Observation de phénomènes à l'échelle nanométrique pour comprendre la mécanique quantique.</p>
+        <ul>
+          <li><strong>Exp. 1 :</strong> conductance quantifiée en circuit 1D.</li>
+          <li><strong>Exp. 2 :</strong> fluorescence de nanocristaux CdSe (boîtes quantiques).</li>
+          <li><strong>Méthodes :</strong> oscilloscope, spectrofluoromètre.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-keywords="nv, diamant, odmr, qubit">
+        <h2>Technologies Quantiques — Centres NV du Diamant</h2>
+        <div class="meta">Thème : centres NV — capteurs & QI</div>
+        <p class="lead">Manipulation des spins électroniques des centres NV pour capteurs quantiques et traitement quantique de l'information.</p>
+        <ul>
+          <li><strong>Méthodes :</strong> ODMR, séquences micro‑ondes (Rabi, Hahn, Ramsey).</li>
+          <li><strong>Objectif :</strong> initier, manipuler, lire l'état de spin ; mesurer T1 et T2.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-keywords="zeeman, faraday, verdet, polarisation">
+        <h2>Magnéto‑optique (Zeeman & Faraday)</h2>
+        <div class="meta">Thème : Effets magnéto‑optiques</div>
+        <ul>
+          <li>Étude des décalages spectraux (Effet Zeeman) et de la rotation de polarisation (Effet Faraday).</li>
+          <li>Loi de Verdet : θ = V·B·d ; mesures par interféromètres et sondes Hall.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-keywords="frottement, anelasticite, dislocations">
+        <h2>Frottement intérieur</h2>
+        <div class="meta">Thème : Amortissement interne dans les matériaux</div>
+        <ul>
+          <li>Mesures dynamiques sous sollicitation oscillante ; étude d'anélasticité et dissipation.</li>
+          <li>Analyse via diagrammes d'Arrhenius pour extraire énergies d'activation.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-keywords="holographie, interreference, he-ne">
+        <h2>Holographie (Jamin)</h2>
+        <div class="meta">Thème : Enregistrement & reconstruction d'hologrammes</div>
+        <ul>
+          <li>Interférence faisceau objet / faisceau référence ; plaques holographiques, développement chimique.</li>
+          <li>Transmission & réflexion ; stabilité optique requise (He‑Ne).</li>
+        </ul>
+      </article>
+
+      <article class="card" data-keywords="interferences, mach-zehnder, quantum eraser">
+        <h2>Interférométrie — Dualité onde‑particule</h2>
+        <div class="meta">Thème : Interférences & quantum eraser</div>
+        <ul>
+          <li>Expérience Mach‑Zehnder, rôle des polariseurs et de l'effaceur pour restaurer les franges.</li>
+        </ul>
+      </article>
+
+      <!-- Additional entries: grouped compactly -->
+
+      <article class="card" data-keywords="microondes, permittivite, vna">
+        <h2>Micro‑ondes & Matière</h2>
+        <div class="meta">Thème : Permittivité complexe</div>
+        <ul>
+          <li>Mesure par VNA ; modélisation (Debye, Cole‑Cole) ; applications industrielles.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-keywords="intrication, spdc, bell">
+        <h2>Intrication quantique</h2>
+        <div class="meta">Thème : Paires de photons intriqués</div>
+        <ul>
+          <li>Génération SPDC, violation d'inégalités de Bell (CHSH) ; détecteurs à photon unique.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-keywords="lasers, semiconducteur, diode">
+        <h2>Lasers à semi‑conducteurs I & II</h2>
+        <div class="meta">Thème : Caractérisation et comparaison des diodes</div>
+        <ul>
+          <li>Mesure courant‑puissance, seuil, profil de faisceau, VCSEL vs diodes classiques.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-keywords="magnetisme, vsm, hysteresys">
+        <h2>Magnétisme</h2>
+        <div class="meta">Thème : Propriétés magnétiques & VSM</div>
+        <ul>
+          <li>Hystérésis, anisotropie, mesure par Vibrating Sample Magnetometer.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-keywords="mfm, afm, spm">
+        <h2>Microscopie à Force Magnétique (MFM)</h2>
+        <div class="meta">Thème : Imagerie magnétique locale</div>
+        <ul>
+          <li>Pointe magnétisée, modes sans contact/intermittent, applications sur supports magnétiques.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-keywords="fluorescence, smlm, super-resolution">
+        <h2>Microscopie à fluorescence — SMLM</h2>
+        <div class="meta">Thème : Super‑résolution par localisation</div>
+        <ul>
+          <li>Activation aléatoire de fluorophores, localisation (Gaussien, MLE), imagerie de structures cellulaires.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-keywords="afm, topographie, tapping">
+        <h2>AFM</h2>
+        <div class="meta">Thème : Microscopie à Force Atomique</div>
+        <ul>
+          <li>Modes contact / tapping, topographie 3D, applications sur surfaces conductrices et isolantes.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-keywords="granulaire, segregation, friction">
+        <h2>Milieux granulaires</h2>
+        <div class="meta">Thème : Physique des milieux granulaires</div>
+        <ul>
+          <li>Friction, compaction, ségrégation ; expériences et mesures optiques/mécaniques.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-keywords="ferro, para, perovskite">
+        <h2>Para‑ferroélectricité</h2>
+        <div class="meta">Thème : Matériaux ferroélectriques (pérovskites)</div>
+        <ul>
+          <li>Mesure constante diélectrique vs température ; analyse avec analyseur d'impédance.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-keywords="ipe, schottky, photoemission">
+        <h2>Barrière de Schottky (IPE)</h2>
+        <div class="meta">Thème : Jonction métal‑semiconducteur</div>
+        <ul>
+          <li>Mesures photoélectriques et I‑V pour extraire la hauteur de barrière φb.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-keywords="plasma, langmuir, paschen">
+        <h2>Plasma I & II</h2>
+        <div class="meta">Thème : Propriétés des plasmas & décharges</div>
+        <ul>
+          <li>Sonde de Langmuir, loi de Paschen, spectroscopie d'émission optique (OES).</li>
+        </ul>
+      </article>
+
+      <article class="card" data-keywords="gamma, neutron, spectroscopie">
+        <h2>Spectroscopie Gamma & Flux neutronique</h2>
+        <div class="meta">Thème : Physique nucléaire</div>
+        <ul>
+          <li>HPGe, analyseurs, usage réacteur CROCUS pour cartographie du flux neutronique.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-keywords="bulle, champagne, hydrodynamique">
+        <h2>Bulles sphériques en élévation</h2>
+        <div class="meta">Thème : Bulles dans boissons pétillantes</div>
+        <ul>
+          <li>Photographie stroboscopique ; modèle diffusif de tensioactifs ; différences champagne vs bière.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-keywords="couches minces, otc, zno, ito">
+        <h2>Couches minces</h2>
+        <div class="meta">Thème : Oxydes transparents conducteurs</div>
+        <ul>
+          <li>Pulvérisation magnétron, mesures électriques/optiques/structurales (XRD, AFM).</li>
+        </ul>
+      </article>
+
+      <article class="card" data-keywords="rmn, nmr, relaxation">
+        <h2>RMN</h2>
+        <div class="meta">Thème : Résonance Magnétique Nucléaire</div>
+        <ul>
+          <li>Mesure T1/T2, FID, impulsions RF, introduction à l'IRM.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-keywords="epr, rpe, cw-epr">
+        <h2>RPE / EPR</h2>
+        <div class="meta">Thème : Résonance Paramagnétique Électronique</div>
+        <ul>
+          <li>Mesures CW‑EPR, détection Lock‑In, paramètres (g‑factor, hyperfine).</li>
+        </ul>
+      </article>
+
+      <article class="card" data-keywords="squid, josephson, ht superconductors">
+        <h2>SQUID & Supraconductivité</h2>
+        <div class="meta">Thème : Supraconducteurs & effets Josephson</div>
+        <ul>
+          <li>Caractérisation I‑V, courant critique, imagerie de vortex, manipulation d'azote liquide.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-keywords="raman, spectroscopie, graphene">
+        <h2>Raman</h2>
+        <div class="meta">Thème : Spectroscopie Raman</div>
+        <ul>
+          <li>Analyse spectrale, échantillons (graphène, liquides), choix longueur d'onde pour réduire fluorescence.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-keywords="spectopt, beer-lambert, photoluminescence">
+        <h2>Spectroscopie Optique</h2>
+        <div class="meta">Thème : Propriétés optiques des matériaux</div>
+        <ul>
+          <li>Transmission/réflexion, photoluminescence, loi de Beer‑Lambert.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-keywords="supraconductivite, vortex, ht"
+>
+        <h2>Supraconductivité (Supra / Supra II)</h2>
+        <div class="meta">Thème : Propriétés des supraconducteurs HTc</div>
+        <ul>
+          <li>Vortex, effet Meissner, Tc, visualisation magnéto‑optique.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-keywords="thermique, dsc, tg, dta">
+        <h2>Analyses Thermiques</h2>
+        <div class="meta">Thème : TG, DTA, DSC</div>
+        <ul>
+          <li>Étude stabilité thermique, transitions, calorimétrie.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-keywords="xrd, diffraction, synergy">
+        <h2>Diffraction X (XRD)</h2>
+        <div class="meta">Thème : Diffraction sur monocristal</div>
+        <ul>
+          <li>Collecte et analyse de données pour déterminer structure cristalline.</li>
+        </ul>
+      </article>
+
+    </main>
+
+    <footer>Fichier généré automatiquement — dites-moi si vous voulez un fichier HTML téléchargeable, une version imprimable ou des ajustements (couleurs, police, sections visibles).</footer>
+  </div>
+
+  <script>
+    // small client-side search (mobile-friendly)
+    const input = document.getElementById('search');
+    const cards = Array.from(document.querySelectorAll('article.card'));
+    input.addEventListener('input', ()=>{
+      const q = input.value.trim().toLowerCase();
+      cards.forEach(c=>{
+        const txt = (c.textContent + ' ' + (c.dataset.keywords||'')).toLowerCase();
+        c.style.display = q && !txt.includes(q) ? 'none' : '';
+      });
+    });
+  </script>
+</body>
+</html>
