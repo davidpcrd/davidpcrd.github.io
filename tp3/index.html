@@ -1,333 +1,506 @@
+
 <!doctype html>
 <html lang="fr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Catalogues de TPs — Résumés</title>
-  <style>
-    /* Light, mobile-first CSS */
-    :root{
-      --bg:#fbfbfd; --card:#ffffff; --muted:#65748b; --accent:#0b66ff; --radius:12px;
-      --gap:12px; --pad:16px; --maxw:900px;
-    }
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0; font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-      background:linear-gradient(180deg,var(--bg),#f6f8fb); color:#0b2135; -webkit-font-smoothing:antialiased;
-      padding:20px; display:flex; justify-content:center; align-items:flex-start;
-    }
-    .wrap{width:100%; max-width:var(--maxw)}
-    header{display:flex; align-items:center; gap:12px; margin-bottom:12px}
-    header h1{font-size:1.15rem; margin:0}
-    header p{margin:0; color:var(--muted); font-size:0.9rem}
-
-    .controls{display:flex; gap:8px; margin-bottom:10px}
-    .search{flex:1}
-    input[type=search]{width:100%; padding:10px 12px; border-radius:10px; border:1px solid #e6edf6}
-
-    .list{display:flex; flex-direction:column; gap:var(--gap)}
-    article.card{background:var(--card); border-radius:var(--radius); box-shadow:0 6px 18px rgba(11,34,53,0.06); padding:var(--pad);}
-    article.card h2{margin:0 0 6px 0; font-size:1rem}
-    article.card .meta{color:var(--muted); font-size:0.86rem; margin-bottom:8px}
-    article.card p.lead{margin:0 0 10px 0; color:#16324a; font-size:0.95rem}
-    article.card ul{margin:0 0 8px 18px; padding:0; color:#123}
-    article.card li{margin-bottom:6px}
-    details{margin-top:6px}
-    summary{cursor:pointer; font-weight:600}
-
-    .badge{display:inline-block; font-size:0.75rem; padding:6px 8px; border-radius:999px; background:#f1f6ff; color:var(--accent)}
-
-    footer{margin-top:18px; color:var(--muted); font-size:0.86rem}
-
-    /* responsive tweaks */
-    @media (min-width:720px){ header h1{font-size:1.35rem} }
-  </style>
+    <style type="text/css">body{margin:40px
+    auto;max-width:650px;line-height:1.6;font-size:16px;color:#444;padding:0
+    10px}h1,h2,h3{line-height:1.2}@media (prefers-color-scheme: dark) {
+      body {
+        color: #393939;           /* texte clair */
+        background-color: #111; /* fond sombre */
+      }
+    }</style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div>
-        <h1>Catalogue des TPs — Résumés</h1>
-        <p>Version convertie depuis le Markdown. Affichage optimisé pour mobile.</p>
-      </div>
-      <span class="badge">{+100 fiches}</span>
-    </header>
-
-    <div class="controls">
-      <input class="search" id="search" type="search" placeholder="Rechercher un thème, ex: laser, microscopie...">
-    </div>
-
-    <main class="list" id="list">
-
-      <!-- Each lab is an article/card -->
-
-      <article class="card" data-keywords="optique, trap, tweezers, brownien">
-        <h2>Confinement optique</h2>
-        <div class="meta">Thème : Confinement optique — Mouvement brownien</div>
-        <p class="lead">Construire et utiliser des pinces optiques pour piéger et analyser le mouvement de microparticules.</p>
-        <ul>
-          <li><strong>Objectif :</strong> piéger des particules (5 nm – 10 μm) et analyser leur mouvement.</li>
-          <li><strong>Méthode :</strong> laser focalisé, microscope, enregistrement vidéo et suivi logiciel.</li>
-          <li><strong>Analyse :</strong> coefficient de diffusion, rigidité du piège (Langevin, Boltzmann).</li>
-          <li><strong>Sécurité :</strong> lunettes laser obligatoires (sauf < 1 mW).</li>
-        </ul>
-        <details><summary>Détails / démarche</summary>
-          <p>Construction du montage, enregistrement vidéo du mouvement, extraction des positions, calculs statistiques et mesure des forces (jusqu'à ≈100 pN).</p>
-        </details>
-      </article>
-
-      <article class="card" data-keywords="quantique, conductance, nanocristaux">
-        <h2>Effets quantiques</h2>
-        <div class="meta">Thème : Effets quantiques en matière condensée</div>
-        <p class="lead">Observation de phénomènes à l'échelle nanométrique pour comprendre la mécanique quantique.</p>
-        <ul>
-          <li><strong>Exp. 1 :</strong> conductance quantifiée en circuit 1D.</li>
-          <li><strong>Exp. 2 :</strong> fluorescence de nanocristaux CdSe (boîtes quantiques).</li>
-          <li><strong>Méthodes :</strong> oscilloscope, spectrofluoromètre.</li>
-        </ul>
-      </article>
-
-      <article class="card" data-keywords="nv, diamant, odmr, qubit">
-        <h2>Technologies Quantiques — Centres NV du Diamant</h2>
-        <div class="meta">Thème : centres NV — capteurs & QI</div>
-        <p class="lead">Manipulation des spins électroniques des centres NV pour capteurs quantiques et traitement quantique de l'information.</p>
-        <ul>
-          <li><strong>Méthodes :</strong> ODMR, séquences micro‑ondes (Rabi, Hahn, Ramsey).</li>
-          <li><strong>Objectif :</strong> initier, manipuler, lire l'état de spin ; mesurer T1 et T2.</li>
-        </ul>
-      </article>
-
-      <article class="card" data-keywords="zeeman, faraday, verdet, polarisation">
-        <h2>Magnéto‑optique (Zeeman & Faraday)</h2>
-        <div class="meta">Thème : Effets magnéto‑optiques</div>
-        <ul>
-          <li>Étude des décalages spectraux (Effet Zeeman) et de la rotation de polarisation (Effet Faraday).</li>
-          <li>Loi de Verdet : θ = V·B·d ; mesures par interféromètres et sondes Hall.</li>
-        </ul>
-      </article>
-
-      <article class="card" data-keywords="frottement, anelasticite, dislocations">
-        <h2>Frottement intérieur</h2>
-        <div class="meta">Thème : Amortissement interne dans les matériaux</div>
-        <ul>
-          <li>Mesures dynamiques sous sollicitation oscillante ; étude d'anélasticité et dissipation.</li>
-          <li>Analyse via diagrammes d'Arrhenius pour extraire énergies d'activation.</li>
-        </ul>
-      </article>
-
-      <article class="card" data-keywords="holographie, interreference, he-ne">
-        <h2>Holographie (Jamin)</h2>
-        <div class="meta">Thème : Enregistrement & reconstruction d'hologrammes</div>
-        <ul>
-          <li>Interférence faisceau objet / faisceau référence ; plaques holographiques, développement chimique.</li>
-          <li>Transmission & réflexion ; stabilité optique requise (He‑Ne).</li>
-        </ul>
-      </article>
-
-      <article class="card" data-keywords="interferences, mach-zehnder, quantum eraser">
-        <h2>Interférométrie — Dualité onde‑particule</h2>
-        <div class="meta">Thème : Interférences & quantum eraser</div>
-        <ul>
-          <li>Expérience Mach‑Zehnder, rôle des polariseurs et de l'effaceur pour restaurer les franges.</li>
-        </ul>
-      </article>
-
-      <!-- Additional entries: grouped compactly -->
-
-      <article class="card" data-keywords="microondes, permittivite, vna">
-        <h2>Micro‑ondes & Matière</h2>
-        <div class="meta">Thème : Permittivité complexe</div>
-        <ul>
-          <li>Mesure par VNA ; modélisation (Debye, Cole‑Cole) ; applications industrielles.</li>
-        </ul>
-      </article>
-
-      <article class="card" data-keywords="intrication, spdc, bell">
-        <h2>Intrication quantique</h2>
-        <div class="meta">Thème : Paires de photons intriqués</div>
-        <ul>
-          <li>Génération SPDC, violation d'inégalités de Bell (CHSH) ; détecteurs à photon unique.</li>
-        </ul>
-      </article>
-
-      <article class="card" data-keywords="lasers, semiconducteur, diode">
-        <h2>Lasers à semi‑conducteurs I & II</h2>
-        <div class="meta">Thème : Caractérisation et comparaison des diodes</div>
-        <ul>
-          <li>Mesure courant‑puissance, seuil, profil de faisceau, VCSEL vs diodes classiques.</li>
-        </ul>
-      </article>
-
-      <article class="card" data-keywords="magnetisme, vsm, hysteresys">
-        <h2>Magnétisme</h2>
-        <div class="meta">Thème : Propriétés magnétiques & VSM</div>
-        <ul>
-          <li>Hystérésis, anisotropie, mesure par Vibrating Sample Magnetometer.</li>
-        </ul>
-      </article>
-
-      <article class="card" data-keywords="mfm, afm, spm">
-        <h2>Microscopie à Force Magnétique (MFM)</h2>
-        <div class="meta">Thème : Imagerie magnétique locale</div>
-        <ul>
-          <li>Pointe magnétisée, modes sans contact/intermittent, applications sur supports magnétiques.</li>
-        </ul>
-      </article>
-
-      <article class="card" data-keywords="fluorescence, smlm, super-resolution">
-        <h2>Microscopie à fluorescence — SMLM</h2>
-        <div class="meta">Thème : Super‑résolution par localisation</div>
-        <ul>
-          <li>Activation aléatoire de fluorophores, localisation (Gaussien, MLE), imagerie de structures cellulaires.</li>
-        </ul>
-      </article>
-
-      <article class="card" data-keywords="afm, topographie, tapping">
-        <h2>AFM</h2>
-        <div class="meta">Thème : Microscopie à Force Atomique</div>
-        <ul>
-          <li>Modes contact / tapping, topographie 3D, applications sur surfaces conductrices et isolantes.</li>
-        </ul>
-      </article>
-
-      <article class="card" data-keywords="granulaire, segregation, friction">
-        <h2>Milieux granulaires</h2>
-        <div class="meta">Thème : Physique des milieux granulaires</div>
-        <ul>
-          <li>Friction, compaction, ségrégation ; expériences et mesures optiques/mécaniques.</li>
-        </ul>
-      </article>
-
-      <article class="card" data-keywords="ferro, para, perovskite">
-        <h2>Para‑ferroélectricité</h2>
-        <div class="meta">Thème : Matériaux ferroélectriques (pérovskites)</div>
-        <ul>
-          <li>Mesure constante diélectrique vs température ; analyse avec analyseur d'impédance.</li>
-        </ul>
-      </article>
-
-      <article class="card" data-keywords="ipe, schottky, photoemission">
-        <h2>Barrière de Schottky (IPE)</h2>
-        <div class="meta">Thème : Jonction métal‑semiconducteur</div>
-        <ul>
-          <li>Mesures photoélectriques et I‑V pour extraire la hauteur de barrière φb.</li>
-        </ul>
-      </article>
-
-      <article class="card" data-keywords="plasma, langmuir, paschen">
-        <h2>Plasma I & II</h2>
-        <div class="meta">Thème : Propriétés des plasmas & décharges</div>
-        <ul>
-          <li>Sonde de Langmuir, loi de Paschen, spectroscopie d'émission optique (OES).</li>
-        </ul>
-      </article>
-
-      <article class="card" data-keywords="gamma, neutron, spectroscopie">
-        <h2>Spectroscopie Gamma & Flux neutronique</h2>
-        <div class="meta">Thème : Physique nucléaire</div>
-        <ul>
-          <li>HPGe, analyseurs, usage réacteur CROCUS pour cartographie du flux neutronique.</li>
-        </ul>
-      </article>
-
-      <article class="card" data-keywords="bulle, champagne, hydrodynamique">
-        <h2>Bulles sphériques en élévation</h2>
-        <div class="meta">Thème : Bulles dans boissons pétillantes</div>
-        <ul>
-          <li>Photographie stroboscopique ; modèle diffusif de tensioactifs ; différences champagne vs bière.</li>
-        </ul>
-      </article>
-
-      <article class="card" data-keywords="couches minces, otc, zno, ito">
-        <h2>Couches minces</h2>
-        <div class="meta">Thème : Oxydes transparents conducteurs</div>
-        <ul>
-          <li>Pulvérisation magnétron, mesures électriques/optiques/structurales (XRD, AFM).</li>
-        </ul>
-      </article>
-
-      <article class="card" data-keywords="rmn, nmr, relaxation">
-        <h2>RMN</h2>
-        <div class="meta">Thème : Résonance Magnétique Nucléaire</div>
-        <ul>
-          <li>Mesure T1/T2, FID, impulsions RF, introduction à l'IRM.</li>
-        </ul>
-      </article>
-
-      <article class="card" data-keywords="epr, rpe, cw-epr">
-        <h2>RPE / EPR</h2>
-        <div class="meta">Thème : Résonance Paramagnétique Électronique</div>
-        <ul>
-          <li>Mesures CW‑EPR, détection Lock‑In, paramètres (g‑factor, hyperfine).</li>
-        </ul>
-      </article>
-
-      <article class="card" data-keywords="squid, josephson, ht superconductors">
-        <h2>SQUID & Supraconductivité</h2>
-        <div class="meta">Thème : Supraconducteurs & effets Josephson</div>
-        <ul>
-          <li>Caractérisation I‑V, courant critique, imagerie de vortex, manipulation d'azote liquide.</li>
-        </ul>
-      </article>
-
-      <article class="card" data-keywords="raman, spectroscopie, graphene">
-        <h2>Raman</h2>
-        <div class="meta">Thème : Spectroscopie Raman</div>
-        <ul>
-          <li>Analyse spectrale, échantillons (graphène, liquides), choix longueur d'onde pour réduire fluorescence.</li>
-        </ul>
-      </article>
-
-      <article class="card" data-keywords="spectopt, beer-lambert, photoluminescence">
-        <h2>Spectroscopie Optique</h2>
-        <div class="meta">Thème : Propriétés optiques des matériaux</div>
-        <ul>
-          <li>Transmission/réflexion, photoluminescence, loi de Beer‑Lambert.</li>
-        </ul>
-      </article>
-
-      <article class="card" data-keywords="supraconductivite, vortex, ht"
->
-        <h2>Supraconductivité (Supra / Supra II)</h2>
-        <div class="meta">Thème : Propriétés des supraconducteurs HTc</div>
-        <ul>
-          <li>Vortex, effet Meissner, Tc, visualisation magnéto‑optique.</li>
-        </ul>
-      </article>
-
-      <article class="card" data-keywords="thermique, dsc, tg, dta">
-        <h2>Analyses Thermiques</h2>
-        <div class="meta">Thème : TG, DTA, DSC</div>
-        <ul>
-          <li>Étude stabilité thermique, transitions, calorimétrie.</li>
-        </ul>
-      </article>
-
-      <article class="card" data-keywords="xrd, diffraction, synergy">
-        <h2>Diffraction X (XRD)</h2>
-        <div class="meta">Thème : Diffraction sur monocristal</div>
-        <ul>
-          <li>Collecte et analyse de données pour déterminer structure cristalline.</li>
-        </ul>
-      </article>
-
-    </main>
-
-    <footer>Fichier généré automatiquement — dites-moi si vous voulez un fichier HTML téléchargeable, une version imprimable ou des ajustements (couleurs, police, sections visibles).</footer>
-  </div>
-
-  <script>
-    // small client-side search (mobile-friendly)
-    const input = document.getElementById('search');
-    const cards = Array.from(document.querySelectorAll('article.card'));
-    input.addEventListener('input', ()=>{
-      const q = input.value.trim().toLowerCase();
-      cards.forEach(c=>{
-        const txt = (c.textContent + ' ' + (c.dataset.keywords||'')).toLowerCase();
-        c.style.display = q && !txt.includes(q) ? 'none' : '';
-      });
-    });
-  </script>
+<h1>Voici un résumé des labo de ba5</h1>
+<br><br>
+<h1>ConfinementOptique.pdf</h1>
+<h1>Résumé du laboratoire "Confinement Optique"</h1>
+<h2>🔬 Thème du laboratoire</h2>
+<p>Le laboratoire porte sur la <strong>manipulation de microparticules par piège optique (optical tweezers)</strong>, utilisant un laser focalisé pour confiner et déplacer des objets de taille nanométrique à micrométrique.<br />
+L'objectif est d'étudier :
+- le <strong>mouvement brownien libre</strong>,
+- le <strong>mouvement brownien confiné</strong> dans un piège optique,
+- et de <strong>caractériser les forces de piégeage</strong>.</p>
+<h2>📝 Ce qui est demandé</h2>
+<ul>
+<li>Construire un microscope optique et un piège optique à partir de composants alignés.  </li>
+<li>Enregistrer et analyser le mouvement de particules (billes de silice) en solution aqueuse.  </li>
+<li>Déterminer le coefficient de diffusion en mouvement libre et la rigidité du piège en mouvement confiné.  </li>
+<li>Utiliser les statistiques de Boltzmann et le théorème d'équipartition pour caractériser le potentiel du piège.</li>
+</ul>
+<hr />
+<h1>Effets-quantiques-notice_E1.pdf</h1>
+<h1>Résumé du laboratoire Effets Quantiques</h1>
+<h2>🔬 Thème du laboratoire</h2>
+<p>Ce laboratoire explore les <strong>effets quantiques</strong> observables à l'échelle nanométrique, où la physique classique devient insuffisante. Il se concentre sur deux phénomènes principaux :
+- La <strong>quantification de la conductance électrique</strong> en 1D.
+- La <strong>fluorescence de nanocristaux semi-conducteurs (boîtes quantiques)</strong>, dont les propriétés optiques dépendent de leur taille.</p>
+<h2>📝 Ce qui est demandé</h2>
+<ul>
+<li><strong>Quantification de la conductance</strong> : Étudier un circuit électrique pour mesurer la résistance quantifiée R* et vérifier la tension de sortie théorique.</li>
+<li><strong>Fluorescence des quantum dots</strong> : Enregistrer et analyser les spectres d'émission et d'absorption de nanocristaux de CdSe de différentes tailles.</li>
+<li><strong>Analyser les résultats</strong> : Déterminer la taille des nanocristaux à partir des spectres, quantifier le décalage de Stokes et expliquer l'origine quantique des observations.</li>
+</ul>
+<hr />
+<h1>Detection_quantique .pdf</h1>
+<h1>Résumé du laboratoire NV Center</h1>
+<h2>🔬 Thème du laboratoire</h2>
+<p>Le laboratoire porte sur les <strong>centres azote-lacune (NV)</strong> dans le diamant, des défauts cristallins utilisés comme <strong>qubits robustes</strong> à température ambiante.<br />
+Ces centres permettent d'étudier :
+- la <strong>manipulation de spins électroniques</strong>,
+- la <strong>résonance magnétique optiquement détectée (ODMR)</strong>,
+- et les <strong>séquences d'impulsions quantiques</strong> (Rabi, Hahn, Ramsey),<br />
+pour des applications en calcul quantique, capteurs et métrologie.</p>
+<h2>📝 Ce qui est demandé</h2>
+<ul>
+<li>Comprendre la structure énergétique du centre NV et ses mécanismes d'<strong>initialisation et lecture optique</strong>.  </li>
+<li>Réaliser des mesures de <strong>spectroscopie ODMR</strong> continue et pulsée sous champ magnétique.  </li>
+<li>Implémenter des séquences quantiques (<strong>oscillations de Rabi, écho de Hahn</strong>) pour caractériser les temps de cohérence.  </li>
+<li>Analyser les données pour extraire des paramètres clés (<em>T₂</em>, contraste de spin, fréquence de Rabi).</li>
+</ul>
+<hr />
+<h1>MagnOpt-1.pdf</h1>
+<h1>Résumé du laboratoire Magnéto-Optique</h1>
+<h2>🔬 Thème du laboratoire</h2>
+<p>Ce laboratoire étudie les <strong>effets magnéto-optiques</strong>, en particulier l'<strong>effet Zeeman</strong> (dédoublement des raies spectrales sous champ magnétique) et l'<strong>effet Faraday</strong> (rotation du plan de polarisation de la lumière).<br />
+Ces effets permettent d'analyser :
+- la <strong>structure des atomes</strong>,
+- les <strong>propriétés des matériaux</strong>,
+- et les <strong>interactions lumière-matière</strong> en présence d'un champ magnétique.</p>
+<h2>📝 Ce qui est demandé</h2>
+<ul>
+<li>Comprendre la théorie quantique derrière les effets <strong>Zeeman (normal/anormal)</strong> et <strong>Faraday</strong>.  </li>
+<li>Mesurer le <strong>dédoublement des raies spectrales</strong> (Cd à 643.8 nm) à l'aide d'interféromètres (<strong>Lummer-Gehrcke</strong> et <strong>Fabry-Pérot</strong>).  </li>
+<li>Déterminer expérimentalement le <strong>magnéton de Bohr</strong> et la <strong>constante de Verdet</strong>.  </li>
+<li>Analyser la <strong>polarisation</strong> de la lumière et la <strong>dépendance en longueur d'onde</strong>.</li>
+</ul>
+<hr />
+<h1>FrottInt.pdf</h1>
+<h1>Résumé du laboratoire Frottement Intérieur</h1>
+<h2>🔬 Thème du laboratoire</h2>
+<p>Le laboratoire porte sur le <strong>frottement intérieur</strong>, une méthode de caractérisation non destructive qui étudie la dissipation d'énergie dans les matériaux solides soumis à des contraintes cycliques.<br />
+Ce phénomène est lié aux mouvements de <strong>défauts de structure</strong> (dislocations, impuretés interstitielles) et permet de sonder :
+- l'<strong>anélasticité</strong>,
+- les <strong>mécanismes de relaxation</strong>,
+- et les <strong>propriétés microstructurales</strong> des matériaux.</p>
+<h2>📝 Ce qui est demandé</h2>
+<ul>
+<li>Comprendre les principes théoriques de l'anélasticité et des mécanismes thermiquement activés (<strong>relaxation de Snoek</strong>).  </li>
+<li>Utiliser un pendule de torsion pour mesurer le frottement intérieur en fonction de la température et de la fréquence.  </li>
+<li>Déterminer expérimentalement l'<strong>énergie d'activation</strong> et le <strong>temps de relaxation</strong> des défauts.  </li>
+<li>Analyser et interpréter les spectres de frottement intérieur pour identifier les mécanismes microstructuraux en jeu.</li>
+</ul>
+<hr />
+<h1>Holographie-Jamin-notice_H1.pdf</h1>
+<h1>Résumé du laboratoire Holographie</h1>
+<h2>🔬 Thème du laboratoire</h2>
+<p>Le laboratoire porte sur l'enregistrement et la reconstruction d'hologrammes, une technique d'imagerie 3D basée sur l'interférence entre un faisceau objet et un faisceau de référence cohérents.<br />
+Deux types d'hologrammes sont étudiés :
+- les <strong>hologrammes de transmission</strong> (reconstruits au laser),
+- et les <strong>hologrammes de réflexion</strong> (reconstruits en lumière blanche).</p>
+<h2>📝 Ce qui est demandé</h2>
+<ul>
+<li>Comprendre les principes de l'holographie (division du faisceau laser, interférences, reconstruction d'image virtuelle et réelle).  </li>
+<li>Réaliser le montage optique stable pour enregistrer les deux types d'hologrammes sur plaque photosensible.  </li>
+<li>Maîtriser le développement chimique spécifique (révélateur, bain d'arrêt, blanchiment) pour obtenir des hologrammes de phase.  </li>
+<li>Reconstruire et analyser les images 3D obtenues, et comparer les résultats avec les attentes théoriques.</li>
+</ul>
+<hr />
+<h1>Interferences-notice-I1.pdf</h1>
+<h1>Résumé du laboratoire d'Interférométrie</h1>
+<h2>🔬 Thème du laboratoire</h2>
+<p>Le laboratoire explore l'<strong>interférométrie</strong> à travers quatre expériences distinctes utilisant un interféromètre de Mach-Zehnder. Il illustre la <strong>dualité onde-particule</strong> et les phénomènes d'interférence en optique et en mécanique quantique.</p>
+<h2>📝 Ce qui est demandé</h2>
+<ul>
+<li>Comprendre et manipuler un <strong>interféromètre de Mach-Zehnder</strong>.</li>
+<li>Observer la formation et la disparition des <strong>franges d'interférence</strong>.</li>
+<li>Utiliser des <strong>filtres polariseurs</strong> pour contrôler et "effacer" l'information quantique (quantum eraser).</li>
+<li>Analyser les résultats pour distinguer les comportements <strong>ondulatoire</strong> et <strong>corpusculaire</strong> de la lumière.</li>
+<li>Comparer les interprétations <strong>classique</strong> (ondes) et <strong>quantique</strong> (photons) des résultats.</li>
+</ul>
+<hr />
+<h1>Notice micro-ondes matière.pdf</h1>
+<h1>Résumé du laboratoire sur les propriétés diélectriques</h1>
+<h2>🔬 Thème du laboratoire</h2>
+<p>Ce laboratoire porte sur la <strong>mesure des propriétés diélectriques</strong> des matériaux, en particulier leur <strong>permittivité complexe</strong> (constante diélectrique 𝜀′ et facteur de perte 𝜀″), et leur interaction avec les <strong>champs électromagnétiques micro-ondes</strong>.</p>
+<h2>📝 Ce qui est demandé</h2>
+<ul>
+<li>Comprendre les <strong>mécanismes de polarisation</strong> (électronique, atomique, orientation, interfacial) et leur réponse en fréquence.</li>
+<li>Mesurer la <strong>permittivité complexe</strong> en utilisant un <strong>analyseur de réseaux vectoriel (VNA)</strong> et des méthodes de réflexion/transmission.</li>
+<li>Analyser les résultats via des <strong>diagrammes de Cole-Cole</strong> et les <strong>équations de Debye</strong> pour un matériau à temps de relaxation unique.</li>
+<li>Relier les propriétés mesurées (tan𝛿, 𝜀′, 𝜀″) aux applications pratiques (câbles, substrats, traitement industriel).</li>
+</ul>
+<hr />
+<h1>IntricationQuantique.pdf</h1>
+<h1>Résumé du laboratoire sur l'intrication quantique</h1>
+<h2>🔬 Thème du laboratoire</h2>
+<p>Ce laboratoire explore la <strong>génération et caractérisation de paires de photons intriqués en polarisation</strong> via la conversion paramétrique descendante (SPDC) dans des cristaux non linéaires (BBO).<br />
+L'expérience vise à :
+- Produire un <strong>état intriqué véritablement quantique</strong>,
+- <strong>Violer les inégalités de Bell</strong> (test CHSH),
+- Démontrer expérimentalement la <strong>non-localité quantique</strong>.</p>
+<h2>📝 Ce qui est demandé</h2>
+<ul>
+<li>Comprendre les principes de la <strong>SPDC</strong> et les conditions de <strong>conservation d'énergie/impulsion</strong>.  </li>
+<li>Aligner un montage optique complexe avec lasers, cristaux et <strong>détecteurs à photon unique</strong>.  </li>
+<li>Mesurer des <strong>coïncidences de photons</strong> et calculer les <strong>fonctions de corrélation</strong>.  </li>
+<li>Choisir les angles optimaux pour <strong>violer l'inégalité CHSH</strong> (S &gt; 2).  </li>
+<li>Analyser les résultats et discuter des <strong>limitations expérimentales</strong>.</li>
+</ul>
+<hr />
+<h1>LasersSCI.pdf</h1>
+<h1>Résumé du laboratoire Lasers à Semiconducteurs</h1>
+<h2>🔬 Thème du laboratoire</h2>
+<p>Ce laboratoire porte sur la <strong>caractérisation expérimentale des diodes laser à semi-conducteurs</strong>. Il vise à étudier leurs propriétés fondamentales, notamment la puissance optique émise, le spectre, le profil spatial du faisceau et les phénomènes d'interférence.</p>
+<h2>📝 Ce qui est demandé</h2>
+<ul>
+<li>Mesurer la <strong>caractéristique puissance-courant (I-P)</strong> pour différentes températures et déterminer le <strong>courant de seuil</strong>.</li>
+<li>Caractériser la <strong>distribution spatiale</strong> et la <strong>polarisation</strong> du faisceau laser émis.</li>
+<li>Analyser le <strong>spectre d'émission</strong> à l'aide d'un spectromètre.</li>
+<li>Étudier les <strong>franges d'interférence</strong> en utilisant un interféromètre Fabry-Perot et un laser He-Ne de référence.</li>
+<li>Comparer les résultats obtenus avec les <strong>données techniques</strong> des constructeurs.</li>
+</ul>
+<hr />
+<h1>LasersSCII.pdf</h1>
+<h1>Résumé du laboratoire VCSEL</h1>
+<h2>🔬 Thème du laboratoire</h2>
+<p>Le laboratoire porte sur l'étude et la <strong>caractérisation des lasers à semiconducteurs</strong>, en particulier les <strong>VCSEL</strong> (lasers à cavité verticale émettant par la surface), et leur comparaison avec les diodes laser classiques.<br />
+L'objectif est d'analyser leurs propriétés spécifiques :
+- la <strong>puissance optique émise</strong>,
+- le <strong>courant limite</strong> (seuil de l'émission laser),
+- le <strong>spectre d'émission</strong>,
+- et l'<strong>influence de la température</strong>.</p>
+<h2>📝 Ce qui est demandé</h2>
+<ul>
+<li>Comprendre les principes de fonctionnement des diodes laser <strong>classiques</strong> et <strong>VCSEL</strong> et leurs différences structurelles.  </li>
+<li>Mesurer expérimentalement la <strong>caractéristique Puissance-Courant (IP)</strong> pour différents lasers.  </li>
+<li>Étudier l'effet de la <strong>température</strong> sur le courant limite et la puissance de sortie.  </li>
+<li>Réaliser une <strong>analyse spectrale</strong> de l'émission laser pour déterminer la longueur d'onde.</li>
+</ul>
+<hr />
+<h1>Magnetisme.pdf</h1>
+<h1>Résumé du laboratoire Magnétisme</h1>
+<h2>🔬 Thème du laboratoire</h2>
+<p>Le laboratoire porte sur le <strong>magnétisme des matériaux</strong>, en explorant les propriétés magnétiques via la technique <strong>VSM (Vibrating Sample Magnetometry)</strong>.<br />
+Les phénomènes étudiés incluent :
+- le <strong>paramagnétisme</strong> et le <strong>diamagnétisme</strong>,
+- le <strong>ferromagnétisme</strong> (dur et doux),
+- l'<strong>anisotropie magnétique</strong> et les <strong>effets de démagnétisation</strong>.</p>
+<h2>📝 Ce qui est demandé</h2>
+<ul>
+<li>Comprendre le principe de mesure d'un <strong>VSM</strong> et les concepts théoriques clés (champs B, H, M, aimantation, hystérésis).  </li>
+<li>Mesurer des <strong>courbes d'hystérésis</strong> sur différents matériaux (ferrites, acier, NdFeB) pour caractériser leurs propriétés.  </li>
+<li>Étudier l'effet de la <strong>forme</strong> et de la <strong>température</strong> sur l'aimantation et corriger les effets de démagnétisation.  </li>
+<li>Analyser les résultats pour distinguer les matériaux <strong>durs</strong> des <strong>doux</strong> et comparer avec les modèles théoriques.</li>
+</ul>
+<hr />
+<h1>MFM.pdf</h1>
+<h1>Résumé du laboratoire MFM</h1>
+<h2>🔬 Thème du laboratoire</h2>
+<p>Le laboratoire porte sur la <strong>microscopie à force magnétique (MFM)</strong>, une technique de microscopie à sonde locale dérivée de l'AFM, spécialisée dans la <strong>visualisation des domaines magnétiques</strong> à l'échelle nanométrique.<br />
+Elle permet de caractériser :
+- la <strong>structure magnétique</strong>,
+- les <strong>interactions entre dipôles</strong>,
+- et la <strong>topographie</strong> (en mode combiné),
+sur des échantillons comme des bandes magnétiques, des disquettes ou des alliages.</p>
+<h2>📝 Ce qui est demandé</h2>
+<ul>
+<li>Comprendre les principes de la MFM et ses différences avec l'AFM (<strong>mode sans contact, déphasage</strong>).</li>
+<li>Maîtriser le changement de sonde et le paramétrage du logiciel (<strong>méthodes Interlaced/Dual Scan</strong>).</li>
+<li>Réaliser des images MFM sur divers échantillons (<strong>cassettes audio, disquettes, alliages FeGa</strong>).</li>
+<li>Analyser les images pour interpréter les <strong>structures magnétiques</strong> et les <strong>données encodées</strong>.</li>
+</ul>
+<hr />
+<h1>Microscopie à fluorescence.pdf</h1>
+<h1>Résumé du laboratoire SMLM</h1>
+<h2>🔬 Thème du laboratoire</h2>
+<p>Le laboratoire porte sur la <strong>microscopie de localisation de molécules uniques (SMLM)</strong>, une technique de super-résolution qui dépasse la limite de diffraction de la lumière.<br />
+La SMLM permet de visualiser des structures biologiques avec une précision de l'ordre de <strong>10 à 25 nm</strong> en déterminant précisément la position de fluorophores individuels grâce à des algorithmes de localisation.</p>
+<h2>📝 Ce qui est demandé</h2>
+<ul>
+<li>Comprendre les principes de la microscopie à fluorescence et le concept de <strong>limite de diffraction</strong>.  </li>
+<li>Maîtriser le fonctionnement d'un microscope épifluorescence et ses différents modes d'illumination (<strong>épifluorescence, HILO, TIRF</strong>).  </li>
+<li>Utiliser des algorithmes de fitting (<strong>Gaussien, MLE, splines</strong>) pour localiser des molécules uniques à partir d'images.  </li>
+<li>Analyser des données pour reconstruire des images super-résolues de structures cellulaires comme les <strong>microtubules</strong> ou les <strong>mitochondries</strong>.</li>
+</ul>
+<hr />
+<h1>AFM.pdf</h1>
+<h1>Résumé du laboratoire AFM</h1>
+<h2>🔬 Thème du laboratoire</h2>
+<p>Le laboratoire porte sur la <strong>microscopie à force atomique (AFM)</strong>, une technique de sonde locale permettant d'obtenir des <strong>images topographiques 3D</strong> de surfaces.<br />
+Contrairement aux microscopes optiques ou électroniques, l'AFM caractérise :
+- la <strong>topographie</strong> et la <strong>rugosité</strong>,
+- la <strong>dureté</strong> et les <strong>frottements</strong> (via le mode force latérale),
+- les <strong>propriétés mécaniques</strong> des matériaux,
+qu'ils soient conducteurs ou isolants.</p>
+<h2>📝 Ce qui est demandé</h2>
+<ul>
+<li>Comprendre les principes physiques et les <strong>différents modes opératoires</strong> (contact, non-contact, tapping).  </li>
+<li>Étudier des processus de <strong>cristallisation</strong> et de <strong>recristallisation</strong> sur métaux (Au, Ag, Cu) et films minces.  </li>
+<li>Analyser quantitativement les images pour déterminer la <strong>taille des cristallites</strong> et leur <strong>distribution</strong>.  </li>
+<li>Investiguer les effets des <strong>traitements thermiques</strong> sur la croissance des grains et les modifications structurales.</li>
+</ul>
+<hr />
+<h1>PhysiqueMilieuGranulaire.pdf</h1>
+<h1>Résumé du laboratoire de Physique des Milieux Granulaires</h1>
+<h2>🔬 Thème du laboratoire</h2>
+<p>Le laboratoire porte sur la <strong>physique des milieux granulaires</strong>, qui étudie le comportement de matériaux composés de particules solides macroscopiques (sable, grains, poudres).<br />
+Ces milieux présentent des propriétés complexes, à mi-chemin entre :
+- le <strong>solide</strong> (statique, friction),
+- le <strong>liquide</strong> (écoulement),
+- et le <strong>gaz</strong> (collisions).</p>
+<h2>📝 Ce qui est demandé</h2>
+<ul>
+<li>Comprendre les concepts fondamentaux régissant les milieux granulaires (<strong>dilatance, compaction, effet de voûte</strong>).  </li>
+<li>Réaliser des expériences pratiques sur différents systèmes (écoulement, ségrégation, statique des tas).  </li>
+<li>Analyser les résultats pour caractériser les propriétés du milieu (<strong>angle de talus, pression, contraintes</strong>).  </li>
+<li>Confronter les observations expérimentales aux modèles théoriques et lois d'échelle.</li>
+</ul>
+<hr />
+<h1>Paraferro.pdf</h1>
+<h1>Résumé du laboratoire Para et Ferroélectricité</h1>
+<h2>🔬 Thème du laboratoire</h2>
+<p>Ce laboratoire étudie les <strong>propriétés diélectriques</strong> des matériaux, en particulier la <strong>transition ferroélectrique</strong>. Il se concentre sur des pérovskites comme le BaTiO₃ et le KDP, qui développent une polarisation spontanée en dessous d'une température critique (Tf).</p>
+<h2>📝 Ce qui est demandé</h2>
+<ul>
+<li>Mesurer la <strong>constante diélectrique complexe</strong> (ε₁, ε₂) en fonction de la <strong>température</strong> (77K - 300K) et de la <strong>fréquence</strong> (10kHz - 1MHz).</li>
+<li>Utiliser un <strong>analyseur d'impédance</strong> (HP4277A) pour caractériser les échantillons et observer la divergence de ε₁ à Tf.</li>
+<li>Étudier les <strong>mécanismes de transition</strong> (ordre-désordre vs displacive) et tracer les <strong>courbes de dispersion</strong>.</li>
+<li>Analyser les résultats pour déterminer les paramètres de la transition (T₀, C, K) et identifier d'éventuels <strong>hystérésis</strong>.</li>
+</ul>
+<hr />
+<h1>IPE.pdf</h1>
+<h1>Résumé du laboratoire Photoémission Interne</h1>
+<h2>🔬 Thème du laboratoire</h2>
+<p>Le laboratoire porte sur la <strong>caractérisation de la barrière de Schottky (φb)</strong> d'une jonction métal-semiconducteur (or-silicium). L'objectif est de déterminer expérimentalement la hauteur de cette barrière par deux méthodes indépendantes :
+- la <strong>photoémission interne</strong> (effet photoélectrique),
+- et les <strong>mesures courant-tension (I-V)</strong>.</p>
+<h2>📝 Ce qui est demandé</h2>
+<ul>
+<li>Comprendre les théories des jonctions métal-semiconducteur et de la photoémission (Fowler).</li>
+<li>Réaliser des mesures <strong>I-V</strong> et de <strong>photoémission</strong> en fonction de la température (de 80 à 350 K).</li>
+<li>Analyser les courbes pour extraire les paramètres clés : <strong>hauteur de barrière (φb)</strong>, <strong>résistance série (Rs)</strong>, <strong>facteur d'idéalité (n)</strong>.</li>
+<li>Distinguer les effets de photoémission interne de l'absorption interbande (photodétection).</li>
+<li>Confronter les résultats expérimentaux aux modèles théoriques et aux données de la littérature.</li>
+</ul>
+<hr />
+<h1>PlasmaI.pdf</h1>
+<h1>Résumé du laboratoire Plasma I</h1>
+<h2>🔬 Thème du laboratoire</h2>
+<p>Le laboratoire porte sur l'étude des <strong>plasmas</strong>, le quatrième état de la matière, constitués de gaz partiellement ou totalement ionisés macroscopiquement neutres.<br />
+L'expérience vise à étudier :
+- les <strong>phénomènes collectifs</strong>,
+- la <strong>caractérisation physique</strong> (densité, température),
+- et la <strong>propagation d'ondes ioniques acoustiques</strong>,<br />
+au moyen d'une chambre à plasma double et de sondes de Langmuir.</p>
+<h2>📝 Ce qui est demandé</h2>
+<ul>
+<li>Comprendre le principe de création d'un plasma et le rôle des paramètres (<strong>pression, polarisation, courant de chauffage</strong>).  </li>
+<li>Utiliser une <strong>sonde de Langmuir</strong> pour mesurer la densité électronique (n_e) et la température (T_e) du plasma.  </li>
+<li>Étudier l'influence des paramètres expérimentaux sur les caractéristiques du plasma.  </li>
+<li>Générer et détecter des <strong>ondes ioniques acoustiques</strong> pour en déterminer la relation de dispersion.</li>
+</ul>
+<hr />
+<h1>PlasmaII.pdf</h1>
+<h1>Résumé du laboratoire Plasma II</h1>
+<h2>🔬 Thème du laboratoire</h2>
+<p>Le laboratoire porte sur l'étude des <strong>décharges plasma</strong> entre deux surfaces chargées, en fonction de la pression, de la composition gazeuse et de la géométrie des électrodes.<br />
+Deux configurations sont étudiées :
+- un tube à décharge à <strong>électrodes planes parallèles</strong>,
+- un système de <strong>pulvérisation magnétron planaire</strong>.</p>
+<h2>📝 Ce qui est demandé</h2>
+<ul>
+<li>Mesurer la <strong>tension de claquage</strong> en fonction de la pression pour différents gaz (Ar, N₂, O₂, air) et vérifier la <strong>loi de Paschen</strong>.</li>
+<li>Analyser les <strong>émissions spectrales</strong> des espèces actives du plasma par spectroscopie optique (OES).</li>
+<li>Caractériser les plasmas magnétron en mesurant <strong>V=f(P)</strong> et <strong>I=f(V)</strong> pour différentes pressions et courants.</li>
+<li>Déterminer les <strong>paramètres plasma fondamentaux</strong> (densité électronique, température) à l'aide d'une <strong>sonde de Langmuir</strong>.</li>
+</ul>
+<hr />
+<h1>SpectroGamma.pdf</h1>
+<h1>Résumé du laboratoire Spectroscopie γ et flux neutronique</h1>
+<h2>🔬 Thème du laboratoire</h2>
+<p>Ce laboratoire porte sur la <strong>physique des réacteurs nucléaires</strong> et la <strong>spectroscopie gamma</strong>, en étudiant les interactions des rayonnements avec la matière et les principes de la neutronique.<br />
+Les techniques permettent de caractériser :
+- la <strong>radioactivité</strong> (désintégrations α, β, γ),
+- les <strong>sections efficaces</strong> d'interaction,
+- et le <strong>flux neutronique</strong>.</p>
+<h2>📝 Ce qui est demandé</h2>
+<ul>
+<li>Comprendre les principes de détection (détecteur HPGe, chambres d'ionisation).  </li>
+<li>Réaliser des mesures pratiques : <strong>activation neutronique</strong> de feuilles d'or, spectroscopie γ de sources inconnues.  </li>
+<li>Analyser les spectres pour identifier des radioisotopes et calculer des <strong>flux neutroniques</strong>.  </li>
+<li>Appliquer les règles de <strong>radioprotection</strong> et de <strong>propagation des incertitudes</strong>.</li>
+</ul>
+<hr />
+<h1>FluxNeutronique.pdf</h1>
+<h1>Résumé du laboratoire Flux Neutronique</h1>
+<h2>🔬 Thème du laboratoire</h2>
+<p>Le laboratoire porte sur la <strong>physique des réacteurs nucléaires et la neutronique</strong>, en se concentrant sur la théorie et la mesure du <strong>flux neutronique</strong>.<br />
+Les travaux pratiques utilisent le réacteur de recherche CROCUS de l'EPFL pour étudier :
+- la <strong>diffusion</strong>,
+- la <strong>distribution spatiale</strong>,
+- et la <strong>cinétique</strong>,
+des neutrons dans un milieu multiplicateur.</p>
+<h2>📝 Ce qui est demandé</h2>
+<ul>
+<li>Comprendre les principes de base de la physique nucléaire (<strong>radioactivité, interactions, détection</strong>).  </li>
+<li>Réaliser des mesures pratiques de <strong>longueur de diffusion</strong> et de <strong>distribution du flux neutronique</strong>.  </li>
+<li>Analyser le <strong>comportement cinétique</strong> du réacteur (réactivité, période).  </li>
+<li>Utiliser des détecteurs spécialisés (<strong>HPGe, cartouches activateurs</strong>) pour la spectrométrie et les mesures de flux.</li>
+</ul>
+<hr />
+<h1>VelocityExpandingSphericalBubblesRising.pdf</h1>
+<h1>Résumé du laboratoire sur les bulles de champagne</h1>
+<h2>🔬 Thème du laboratoire</h2>
+<p>Le laboratoire porte sur la <strong>vitesse ascensionnelle et le comportement hydrodynamique des bulles de gaz</strong> (CO₂) dans les boissons gazeuses, en comparant le champagne et la bière.<br />
+L'étude examine comment les <strong>tensioactifs</strong> présents dans le liquide (protéines, glycoprotéines) affectent la rigidité de l'interface des bulles et donc leur vitesse, en tenant compte de leur <strong>expansion</strong> pendant la remontée.</p>
+<h2>📝 Ce qui est demandé</h2>
+<ul>
+<li>Mesurer la vitesse et la taille des bulles en ascension à l'aide d'un <strong>stroboscope et d'une caméra</strong>.</li>
+<li>Analyser les <strong>coefficients de traînée</strong> et les comparer aux modèles de sphère rigide et de sphère fluide.</li>
+<li>Modéliser la <strong>cinétique d'adsorption des tensioactifs</strong> à la surface des bulles qui se dilatent.</li>
+<li>Comparer les comportements hydrodynamiques des bulles de <strong>champagne</strong> (partiellement rigidifiées) et de <strong>bière</strong> (sphères rigides).</li>
+</ul>
+<hr />
+<h1>PhysCouchesMinces.pdf</h1>
+<h1>Résumé du laboratoire Physique des Couches Minces</h1>
+<h2>🔬 Thème du laboratoire</h2>
+<p>Le laboratoire porte sur l'étude des <strong>couches minces d'oxydes transparents conducteurs (OTC)</strong>, en particulier le <strong>ZnO dopé à l'aluminium (ZnO:Al)</strong>. Ces matériaux combinent une haute transparence optique (&gt;80% dans le visible) et une bonne conductivité électrique, grâce à leur large gap (3-4 eV) et leur semi-conduction dégénérée de type n.</p>
+<h2>📝 Ce qui est demandé</h2>
+<ul>
+<li>Synthétiser des couches minces de ZnO:Al par <strong>pulvérisation cathodique magnétron</strong> en variant les paramètres de dépôt (température, pression).</li>
+<li>Caractériser les <strong>propriétés électriques</strong> par des mesures de résistivité (méthode Van der Pauw) et d'effet Hall (concentration et mobilité des porteurs).</li>
+<li>Étudier les <strong>propriétés optiques</strong> via des spectres de transmission/réflexion (UV-VIS-NIR) pour déterminer le gap optique et l'épaisseur.</li>
+<li>Analyser la <strong>structure et la morphologie</strong> par diffraction X et microscopie AFM (taille des cristallites, texture).</li>
+</ul>
+<hr />
+<h1>rmn.pdf</h1>
+<h1>Résumé du laboratoire RMN</h1>
+<h2>🔬 Thème du laboratoire</h2>
+<p>Le laboratoire porte sur la <strong>résonance magnétique nucléaire (RMN)</strong>, une technique de spectroscopie qui exploite les propriétés magnétiques des noyaux atomiques (comme le ¹H) pour sonder la structure et les propriétés physico-chimiques de la matière.
+L'objectif est d'étudier :
+- L'<strong>aimantation</strong> macroscopique d'un échantillon,
+- Ses <strong>temps de relaxation</strong> caractéristiques (T₁, T₂),
+- Et les principes de base de l'<strong>imagerie par résonance magnétique (IRM)</strong>.</p>
+<h2>📝 Ce qui est demandé</h2>
+<ul>
+<li>Comprendre les principes physiques de la RMN (phénomène de résonance, précession, équations de Bloch).</li>
+<li>Maîtriser le fonctionnement d'un <strong>spectromètre RMN</strong> et calibrer les impulsions radiofréquence (π/2, π).</li>
+<li>Mesurer expérimentalement les <strong>temps de relaxation T₁ et T₂</strong> sur différents échantillons.</li>
+<li>Réaliser une séance d'<strong>imagerie RMN</strong> pour comprendre la construction d'une image et les mécanismes de contraste.</li>
+</ul>
+<hr />
+<h1>TP3-EPR_ver-3.pdf</h1>
+<h1>Résumé du laboratoire RPE/EPR</h1>
+<h2>🔬 Thème du laboratoire</h2>
+<p>Le laboratoire porte sur la <strong>résonance paramagnétique électronique (RPE/EPR/ESR)</strong>, une technique de spectroscopie qui mesure l'absorption de micro-ondes par des électrons non appariés dans des radicaux libres ou des centres paramagnétiques, placés dans un champ magnétique.<br />
+Cette méthode permet d'étudier :
+- la <strong>structure moléculaire</strong>,
+- la <strong>configuration chimique</strong>,
+- et la <strong>dynamique</strong> des substrats.</p>
+<h2>📝 Ce qui est demandé</h2>
+<ul>
+<li>Comprendre la théorie de base de la RPE (effet Zeeman, condition de résonance, facteur g, couplage hyperfin).  </li>
+<li>Maîtriser le fonctionnement d'un spectromètre RPE à onde continue et les techniques de détection (Lock-In).  </li>
+<li>Mesurer et analyser les spectres de différents échantillons (DPPH, TEMPOL, sels de cuivre).  </li>
+<li>Déterminer des facteurs g, identifier des structures hyperfines et établir une courbe d'étalonnage.</li>
+</ul>
+<hr />
+<h1>SquidJJ.pdf</h1>
+<h1>Résumé du laboratoire TPA</h1>
+<h2>🔬 Thème du laboratoire</h2>
+<p>Le laboratoire porte sur la <strong>supraconductivité à haute température (HTSC)</strong> et les <strong>effets Josephson</strong>, en utilisant un <strong>SQUID DC</strong> pour la détection de champs magnétiques extrêmement faibles. Il permet d'étudier :
+- les <strong>matériaux HTSC</strong> comme le YBaCuO,
+- la <strong>transition supraconductrice</strong>,
+- et les <strong>courants critiques</strong>.</p>
+<h2>📝 Ce qui est demandé</h2>
+<ul>
+<li>Comprendre le principe de fonctionnement d'un <strong>SQUID</strong> et ses différents <strong>modes de mesure</strong> (V-Φ, I/V).</li>
+<li>Manipuler l'azote liquide et caractériser la transition supraconductrice d'un film de YBaCuO (<strong>R(T), Ic(T)</strong>).</li>
+<li>Mesurer la réponse du SQUID à un <strong>champ magnétique</strong> et évaluer sa sensibilité.</li>
+<li>Analyser les résultats pour les comparer avec les modèles théoriques de la supraconductivité.</li>
+</ul>
+<hr />
+<h1>Raman.pdf</h1>
+<h1>Résumé du laboratoire de Spectroscopie Raman</h1>
+<h2>🔬 Thème du laboratoire</h2>
+<p>Le laboratoire porte sur la <strong>spectroscopie Raman</strong>, une technique optique non destructive qui étudie les vibrations moléculaires en analysant la lumière diffusée par un échantillon excité par un laser.<br />
+Elle permet de caractériser :
+- la <strong>structure chimique</strong>,
+- la <strong>composition</strong>,
+- la <strong>structure cristalline</strong>,<br />
+- et d'<strong>identifier des phases</strong>,<br />
+sur divers matériaux (liquides, solides, gazeux) sans préparation complexe.</p>
+<h2>📝 Ce qui est demandé</h2>
+<ul>
+<li>Comprendre les principes théoriques de l'effet Raman et son complément à l'infrarouge.  </li>
+<li>Utiliser un spectromètre Raman avec laser (alignement, paramètres, sécurité).  </li>
+<li>Mesurer les spectres Stokes/anti-Stokes de liquides (CCl₄, alcools, cyclohexane).  </li>
+<li>Déterminer la température d'un échantillon par le rapport des intensités des raies.  </li>
+<li>Proposer et analyser des échantillons personnels avec un spectromètre commercial.</li>
+</ul>
+<h1>Supra.pdf</h1>
+<h1>Résumé du laboratoire Supraconductivité HTc &amp; Flux magnétiques</h1>
+<h2>🔬 Thème du laboratoire</h2>
+<p>Ce laboratoire étudie la <strong>supraconductivité à haute température critique (HTc)</strong> et le comportement des <strong>flux magnétiques (vortex)</strong> dans ces matériaux.<br />
+Les supraconducteurs HTc (comme YBaCuO) présentent un <strong>état mixte</strong> où le champ magnétique pénètre sous forme d'un <strong>réseau de vortex</strong>.<br />
+Chaque vortex porte un <strong>quantum de flux</strong> et interagit avec le matériau via des <strong>forces d'ancrage</strong> et des <strong>courants critiques</strong>.</p>
+<h2>📝 Ce qui est demandé</h2>
+<ul>
+<li>Comprendre les <strong>principes de base</strong> de la supraconductivité (effet Meissner, théorie Ginzburg-Landau, vortex).  </li>
+<li>Mesurer la <strong>réponse magnétique</strong> (susceptibilité) et visualiser les <strong>structures de vortex</strong> par imagerie magnéto-optique.  </li>
+<li>Analyser les <strong>courbes courant-tension</strong> pour étudier l'ancrage des vortex et l'<strong>activation thermique</strong>.  </li>
+<li>Modéliser le comportement des vortex à l’aide du <strong>modèle critique</strong> (Bean).  </li>
+<li>Utiliser <strong>Matlab</strong> pour traiter les images de flux magnétiques.</li>
+</ul>
+<hr />
+<h1>SupraII.pdf</h1>
+<h1>Résumé du laboratoire Supraconductivité II</h1>
+<h2>🔬 Thème du laboratoire</h2>
+<p>Le laboratoire porte sur l'étude avancée de la <strong>supraconductivité</strong>, en particulier des matériaux de <strong>type II</strong> (comme YBa₂Cu₃Oₓ) qui présentent un <strong>état mixte</strong> avec des vortex.<br />
+L'objectif est d'explorer :
+- La <strong>transition de phase</strong> (résistance nulle, effet Meissner),
+- Les <strong>propriétés magnétiques</strong> (champs critiques, vortex),
+- Et les <strong>effets quantiques</strong> (effet Josephson).</p>
+<h2>📝 Ce qui est demandé</h2>
+<ul>
+<li>Synthétiser un échantillon supraconducteur et mesurer sa <strong>température critique T₀</strong> via des courbes ρ(T).  </li>
+<li>Étudier les <strong>caractéristiques I-V</strong> d’un SQUID et comprendre l’<strong>effet Josephson</strong>.  </li>
+<li>Visualiser les <strong>vortex</strong> par effet Faraday à l’aide d’un microscope optique.  </li>
+<li>Analyser les résultats en lien avec la théorie (diagrammes de phase, quantification du flux).</li>
+</ul>
+<hr />
+<h1>ATherDiff.pdf</h1>
+<h1>Résumé du laboratoire Analyses Thermiques</h1>
+<h2>🔬 Thème du laboratoire</h2>
+<p>Le laboratoire porte sur les <strong>analyses thermiques</strong>, un groupe de techniques mesurant l'évolution d'une propriété physique d'un matériau en fonction de la température, selon un programme contrôlé.
+Les principales méthodes étudiées sont :
+- la <strong>thermogravimétrie (TG)</strong> pour la variation de masse,
+- l'<strong>analyse thermique différentielle (DTA)</strong> pour les écarts de température,
+- la <strong>calorimétrie différentielle (DSC)</strong> pour les différences de flux de chaleur.</p>
+<h2>📝 Ce qui est demandé</h2>
+<ul>
+<li>Comprendre les principes de la TG, DTA et DSC et leurs applications (décomposition, changements de phase, réactions chimiques).</li>
+<li>Réaliser des mesures pratiques pour étudier la stabilité thermique et les enthalpies de transformation de différents matériaux (polymères, alliages, céramiques).</li>
+<li>Analyser les courbes obtenues (pics endo/exothermiques) pour identifier des transitions de phase et calculer des chaleurs de réaction.</li>
+<li>Calibrer un DSC avec des standards et étudier des cinétiques de décomposition.</li>
+</ul>
+<hr />
+<h1>XRD.pdf</h1>
+<h1>Résumé du laboratoire de diffraction sur monocristal</h1>
+<h2>🔬 Thème du laboratoire</h2>
+<p>Ce laboratoire porte sur la <strong>diffraction des rayons X sur monocristal</strong> en utilisant le système Synergy-I. Cette technique permet de déterminer avec une grande précision la structure atomique d'un cristal en analysant la façon dont il diffracte un faisceau de rayons X.</p>
+<h2>📝 Ce qui est demandé</h2>
+<ul>
+<li>Comprendre le principe de la diffraction et le fonctionnement du diffractomètre Synergy-I.</li>
+<li>Préparer un monocristal de qualité et le monter correctement sur l’instrument.</li>
+<li>Collecter un jeu de données de diffraction complet et de haute qualité.</li>
+<li>Traiter les données brutes pour déterminer et affiner la structure cristalline.</li>
+<li>Rédiger un rapport présentant la méthode, les résultats et l’analyse structurale.</li>
+</ul>
 </body>
 </html>
